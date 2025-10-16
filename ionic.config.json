@@ -1,0 +1,7 @@
+{
+  "name": "hackaton-m1",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
