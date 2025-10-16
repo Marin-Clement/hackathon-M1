@@ -11,9 +11,9 @@
     <ion-row>
       @for(photo of photoService.photos; track $index) {
         <ion-col size="6">
-          <div class="photo-container" [class.deleting]="deleting.has($index)">
+          <div class="photo-container" [class.deleting]="deleting.has($index)" (click)="openDetail(photo)">
             <ion-img [src]="photo.webviewPath"></ion-img>
-            <ion-icon class="delete-icon" name="close-circle" (click)="deletePhoto(photo, $index)"></ion-icon>
+            <ion-icon class="delete-icon" name="close-circle" (click)="onDeleteClick($event, photo, $index)"></ion-icon>
           </div>
         </ion-col>
       }
@@ -25,4 +25,30 @@
       <ion-icon name="camera"></ion-icon>
     </ion-fab-button>
   </ion-fab>
+
+  <ion-modal [isOpen]="isDetailOpen" (didDismiss)="closeDetail()" cssClass="photo-modal">
+    @if (selectedPhoto) {
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Photo</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeDetail()">Fermer</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <div class="photo-detail">
+          <ion-img [src]="selectedPhoto.webviewPath"></ion-img>
+          <div class="meta">
+            <div class="row"><strong>Pris le&nbsp;:</strong>&nbsp;{{ selectedPhoto.dateTimeTaken | date: 'medium' }}</div>
+            @if(selectedPhoto.placeName) {
+              <div class="row"><strong>Lieu&nbsp;:</strong>&nbsp;{{ selectedPhoto.placeName }}</div>
+            } @else {
+              <div class="row"><strong>Coordonnées&nbsp;:</strong>&nbsp;{{ selectedPhoto.coordinates.latitude.toFixed(5) }}, {{ selectedPhoto.coordinates.longitude.toFixed(5) }}</div>
+            }
+          </div>
+        </div>
+      </ion-content>
+    }
+  </ion-modal>
 </ion-content>

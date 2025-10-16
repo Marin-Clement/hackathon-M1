@@ -7,21 +7,24 @@ import {
   IonFab,
   IonFabButton,
   IonIcon,
-  IonGrid, IonRow, IonCol, IonImg
+  IonGrid, IonRow, IonCol, IonImg, IonModal, IonButton, IonButtons
 } from '@ionic/angular/standalone';
 import {PhotoService} from "../services/photo";
 import {addIcons} from "ionicons";
 import {camera, closeCircle} from "ionicons/icons";
+import {DatePipe} from '@angular/common';
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonFab, IonFabButton, IonIcon, IonGrid, IonRow, IonCol, IonImg],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonFab, IonFabButton, IonIcon, IonGrid, IonRow, IonCol, IonImg, IonModal, IonButton, IonButtons, DatePipe],
 })
 export class Tab1Page implements OnInit {
 
   deleting = new Set<number>();
+  isDetailOpen = false;
+  selectedPhoto: import('../services/photo').UserPhoto | null = null;
 
   async ngOnInit() {
     await this.photoService.loadSaved();
@@ -35,6 +38,21 @@ export class Tab1Page implements OnInit {
 
   addPhotoToGallery() {
     this.photoService.addNewToGallery();
+  }
+
+  openDetail(photo: import('../services/photo').UserPhoto) {
+    this.selectedPhoto = photo;
+    this.isDetailOpen = true;
+  }
+
+  closeDetail() {
+    this.isDetailOpen = false;
+    this.selectedPhoto = null;
+  }
+
+  onDeleteClick(event: Event, photo: any, index: number) {
+    event.stopPropagation();
+    this.deletePhoto(photo, index);
   }
 
   deletePhoto(photo: any, index: number) {
