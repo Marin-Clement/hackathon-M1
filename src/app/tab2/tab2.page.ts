@@ -1,30 +1,55 @@
 import {Component, inject, AfterViewInit} from '@angular/core';
-import {IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner} from '@ionic/angular/standalone';
+import {IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonModal, IonButtons, IonButton, IonImg} from '@ionic/angular/standalone';
 import {GeolocationService} from "../services/geolocation";
 import {MapService} from "../services/map";
+import {PhotoService, UserPhoto} from "../services/photo";
+import {DatePipe} from '@angular/common';
 
 @Component({
   selector: 'app-tab2',
   templateUrl: 'tab2.page.html',
   styleUrls: ['tab2.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner]
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonModal, IonButtons, IonButton, IonImg, DatePipe]
 })
 export class Tab2Page implements AfterViewInit {
 
   private geolocationService = inject(GeolocationService);
   private mapService = inject(MapService);
+  protected photoService = inject(PhotoService);
 
   protected mapLoaded = false;
+  protected isDetailOpen = false;
+  protected selectedPhoto: UserPhoto | null = null;
 
   constructor() {}
 
   async ngAfterViewInit() {
+    // Ensure photos are loaded
+    await this.photoService.loadSaved();
+
     const position = await this.geolocationService.getCurrentPosition();
     if (position) {
       await this.mapService.initMap('map', position.latitude, position.longitude);
+      // Add clustered photo points with click to open detail
+      this.mapService.addPhotoCluster(this.photoService.photos, (filepath: string) => {
+        const photo = this.photoService.photos.find(p => p.filepath === filepath) || null;
+        if (photo) {
+          this.openDetail(photo);
+        }
+      });
       this.mapLoaded = true;
     } else {
       console.log('No position found');
     }
+  }
+
+  openDetail(photo: UserPhoto) {
+    this.selectedPhoto = photo;
+    this.isDetailOpen = true;
+  }
+
+  closeDetail() {
+    this.isDetailOpen = false;
+    this.selectedPhoto = null;
   }
 }
