@@ -7,14 +7,35 @@
 </ion-header>
 
 <ion-content>
-  <ion-grid>
+  @if(photoService.photos.length === 0) {
+    <div class="empty-state">
+      <div class="empty-illustration">🖼️</div>
+      <h2>Aucune photo</h2>
+      <p>Ajoutez votre première photo avec l’icône caméra.</p>
+    </div>
+  }
+
+  <ion-grid class="gallery-grid">
     <ion-row>
       @for(photo of photoService.photos; track $index) {
         <ion-col size="6">
           <div class="photo-container" [class.deleting]="deleting.has($index)" (click)="openDetail(photo)">
-            <ion-img [src]="photo.webviewPath"></ion-img>
-            <ion-icon class="like-icon" [class.liked]="photo.liked" [name]="photo.liked ? 'heart' : 'heart-outline'" (click)="onLikeClick($event, photo)"></ion-icon>
-            <ion-icon class="delete-icon" name="close-circle" (click)="onDeleteClick($event, photo, $index)"></ion-icon>
+            <div class="img-wrap">
+              <ion-img [src]="photo.webviewPath"></ion-img>
+              <div class="tile-overlay"></div>
+            </div>
+            <div class="tile-footer">
+              <div class="meta-line">
+                <span class="meta-text">{{ photo.placeName || (photo.dateTimeTaken | date:'shortDate') }}</span>
+              </div>
+            </div>
+
+            <button class="icon-btn like-icon" [class.liked]="photo.liked" (click)="onLikeClick($event, photo)">
+              <ion-icon [name]="photo.liked ? 'heart' : 'heart-outline'"></ion-icon>
+            </button>
+            <button class="icon-btn delete-icon" (click)="onDeleteClick($event, photo, $index)">
+              <ion-icon name="close-circle"></ion-icon>
+            </button>
           </div>
         </ion-col>
       }

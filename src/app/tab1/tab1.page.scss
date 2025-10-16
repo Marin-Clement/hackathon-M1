@@ -76,3 +76,55 @@
 .photo-detail .row + .row {
   margin-top: 6px;
 }
+
+/** Modern gallery revamp additions **/
+.gallery-grid { padding: 6px 8px 80px; }
+
+.photo-container {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+  background: color-mix(in oklab, var(--ion-background-color, #111) 60%, #000);
+  transition: transform 160ms ease, opacity 200ms ease, box-shadow 200ms ease;
+}
+.photo-container:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
+
+.img-wrap { position: relative; aspect-ratio: 1/1; background: #000; }
+.img-wrap ion-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.tile-overlay {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%);
+}
+
+.tile-footer {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 10px 12px; color: #fff; z-index: 1;
+}
+.meta-line { display: flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.7); box-shadow: 0 0 0 2px rgba(0,0,0,0.25); }
+.liked-dot { background: var(--ion-color-danger, #eb445a); }
+.meta-text { font-size: 13px; opacity: .95; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+
+.icon-btn {
+  position: absolute; top: 8px; width: 34px; height: 34px; border: none;
+  border-radius: 12px; display: grid; place-items: center; cursor: pointer;
+  background: rgba(255,255,255,0.12); color: #fff; backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25); z-index: 2;
+  transition: transform .12s ease, background .2s ease, opacity .2s ease;
+}
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn ion-icon { font-size: 20px; }
+.like-icon { left: 8px; }
+.like-icon.liked { background: color-mix(in oklab, var(--ion-color-danger, #eb445a) 30%, rgba(255,255,255,0.1)); }
+.delete-icon { right: 8px; }
+
+/* Empty state */
+.empty-state { text-align: center; padding: 18vh 16px 0; color: var(--ion-text-color, #888); }
+.empty-illustration { font-size: 54px; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.2)); margin-bottom: 10px; }
+.empty-state h2 { margin: 6px 0 4px; font-weight: 600; color: var(--ion-text-color, #666); }
+.empty-state p { margin: 0; opacity: .7; }
+
+/* Respect existing deleting animation */
+.photo-container.deleting { transform: scale(0.92); opacity: 0; pointer-events: none; }

@@ -13,12 +13,13 @@ import {PhotoService} from "../services/photo";
 import {addIcons} from "ionicons";
 import {camera, closeCircle, heart, heartOutline} from "ionicons/icons";
 import {PhotoDetailModalComponent} from "../components/photo-detail-modal.component";
+import {DatePipe} from "@angular/common";
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonFab, IonFabButton, IonIcon, IonGrid, IonRow, IonCol, IonImg, PhotoDetailModalComponent, PhotoDetailModalComponent, PhotoDetailModalComponent, PhotoDetailModalComponent, PhotoDetailModalComponent],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonFab, IonFabButton, IonIcon, IonGrid, IonRow, IonCol, IonImg, PhotoDetailModalComponent, DatePipe],
 })
 export class Tab1Page implements OnInit {
 
