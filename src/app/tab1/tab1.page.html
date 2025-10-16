@@ -13,6 +13,7 @@
         <ion-col size="6">
           <div class="photo-container" [class.deleting]="deleting.has($index)" (click)="openDetail(photo)">
             <ion-img [src]="photo.webviewPath"></ion-img>
+            <ion-icon class="like-icon" [class.liked]="photo.liked" [name]="photo.liked ? 'heart' : 'heart-outline'" (click)="onLikeClick($event, photo)"></ion-icon>
             <ion-icon class="delete-icon" name="close-circle" (click)="onDeleteClick($event, photo, $index)"></ion-icon>
           </div>
         </ion-col>

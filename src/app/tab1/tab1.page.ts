@@ -11,7 +11,7 @@ import {
 } from '@ionic/angular/standalone';
 import {PhotoService} from "../services/photo";
 import {addIcons} from "ionicons";
-import {camera, closeCircle} from "ionicons/icons";
+import {camera, closeCircle, heart, heartOutline} from "ionicons/icons";
 import {DatePipe} from '@angular/common';
 
 @Component({
@@ -33,7 +33,7 @@ export class Tab1Page implements OnInit {
   public photoService = inject(PhotoService);
 
   constructor() {
-    addIcons({camera, closeCircle});
+    addIcons({camera, closeCircle, heart, heartOutline});
   }
 
   addPhotoToGallery() {
@@ -48,6 +48,11 @@ export class Tab1Page implements OnInit {
   closeDetail() {
     this.isDetailOpen = false;
     this.selectedPhoto = null;
+  }
+
+  onLikeClick(event: Event, photo: any) {
+    event.stopPropagation();
+    this.photoService.toggleLike(photo);
   }
 
   onDeleteClick(event: Event, photo: any, index: number) {

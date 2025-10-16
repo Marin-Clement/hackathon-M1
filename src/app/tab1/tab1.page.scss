@@ -30,6 +30,24 @@
   transform: scale(0.9);
 }
 
+.like-icon {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.95);
+  filter: drop-shadow(0 0 4px rgba(0,0,0,0.6));
+  z-index: 2;
+}
+
+.like-icon.liked {
+  color: var(--ion-color-danger, #eb445a);
+}
+
+.like-icon:active {
+  transform: scale(0.9);
+}
+
 /* Full-screen modal styling */
 .photo-modal {
   --width: 100% !important;

@@ -93,6 +93,9 @@ export class PhotoService {
       // Web platform only: Load the photo as base64 data
       photo.webviewPath = `data:image/jpeg;base64,${readFile.data}`;
     }
+
+    // Ensure liked photos appear first
+    this.sortPhotos();
   }
 
   private async readAsBase64(photo: Photo) {
@@ -111,6 +114,20 @@ export class PhotoService {
     };
     reader.readAsDataURL(blob);
   });
+
+  private sortPhotos() {
+    // Sort liked photos to the top; keep relative order for items with same liked value (stable sort in modern engines)
+    this.photos.sort((a, b) => Number(b.liked) - Number(a.liked));
+  }
+
+  public async toggleLike(photo: UserPhoto) {
+    photo.liked = !photo.liked;
+    this.sortPhotos();
+    await Preferences.set({
+      key: this.PHOTO_STORAGE,
+      value: JSON.stringify(this.photos),
+    });
+  }
 
   public async deletePicture(photo: UserPhoto, position: number) {
     try {
