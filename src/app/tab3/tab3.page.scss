@@ -1,0 +1,22 @@
+/* Modern header styling */
+ion-header { --background: transparent; }
+ion-toolbar {
+  --background: rgba(255, 255, 255, 0.06);
+  --color: var(--ion-text-color, #fff);
+  --border-color: rgba(255, 255, 255, 0.12);
+  --min-height: 56px;
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+ion-title { font-weight: 700; letter-spacing: .2px; }
+
+@media (prefers-color-scheme: light) {
+  ion-toolbar {
+    --background: color-mix(in oklab, #ffffff 70%, transparent);
+    --color: #111;
+    --border-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.1);
+  }
+}
