@@ -10,7 +10,7 @@ import {PhotoDetailModalComponent} from "../components/photo-detail-modal.compon
   selector: 'app-tab2',
   templateUrl: 'tab2.page.html',
   styleUrls: ['tab2.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, PhotoDetailModalComponent]
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, PhotoDetailModalComponent, PhotoDetailModalComponent]
 })
 export class Tab2Page implements AfterViewInit {
 

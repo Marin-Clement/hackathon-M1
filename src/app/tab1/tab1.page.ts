@@ -7,19 +7,18 @@ import {
   IonFab,
   IonFabButton,
   IonIcon,
-  IonGrid, IonRow, IonCol, IonImg, IonModal, IonButton, IonButtons
+  IonGrid, IonRow, IonCol, IonImg,
 } from '@ionic/angular/standalone';
 import {PhotoService} from "../services/photo";
 import {addIcons} from "ionicons";
 import {camera, closeCircle, heart, heartOutline} from "ionicons/icons";
-import {DatePipe} from '@angular/common';
 import {PhotoDetailModalComponent} from "../components/photo-detail-modal.component";
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonFab, IonFabButton, IonIcon, IonGrid, IonRow, IonCol, IonImg, PhotoDetailModalComponent],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonFab, IonFabButton, IonIcon, IonGrid, IonRow, IonCol, IonImg, PhotoDetailModalComponent, PhotoDetailModalComponent, PhotoDetailModalComponent, PhotoDetailModalComponent, PhotoDetailModalComponent],
 })
 export class Tab1Page implements OnInit {
 
