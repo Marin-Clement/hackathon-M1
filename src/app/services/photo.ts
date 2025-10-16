@@ -1,7 +1,8 @@
-import { Injectable } from '@angular/core';
+import {inject, Injectable} from '@angular/core';
 import { Camera, CameraResultType, CameraSource, Photo } from '@capacitor/camera';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Preferences } from '@capacitor/preferences';
+import { GeolocationService } from './geolocation';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +12,8 @@ export class PhotoService {
   public photos: UserPhoto[] = [];
   private PHOTO_STORAGE: string = 'photos';
 
+  private geolocationService = inject(GeolocationService);
+
   public async addNewToGallery() {
     // Take a photo
     const capturedPhoto = await Camera.getPhoto({
@@ -19,8 +22,11 @@ export class PhotoService {
       quality: 100 // highest quality (0 to 100)
     });
 
+    // Get current position (may be null if not available)
+    const position = await this.geolocationService.getCurrentPosition();
+
     // Save the picture and add it to photo collection
-    const savedImageFile = await this.savePicture(capturedPhoto);
+    const savedImageFile = await this.savePicture(capturedPhoto, position);
     this.photos.unshift(savedImageFile);
 
     Preferences.set({
@@ -29,12 +35,16 @@ export class PhotoService {
     });
   }
 
-  private async savePicture(photo: Photo) {
+  private async savePicture(
+    photo: Photo,
+    position: { latitude: number, longitude: number } | null
+  ): Promise<UserPhoto> {
     // Convert photo to base64 format, required by Filesystem API to save
     const base64Data = await this.readAsBase64(photo);
 
     // Write the file to the data directory
     const fileName = Date.now() + '.jpeg';
+
     const savedFile = await Filesystem.writeFile({
       path: fileName,
       data: base64Data,
@@ -45,7 +55,11 @@ export class PhotoService {
     // already loaded into memory
     return {
       filepath: fileName,
-      webviewPath: photo.webPath
+      webviewPath: photo.webPath,
+      dateTimeTaken: new Date(),
+      coordinates: position ?? { latitude: 0, longitude: 0 },
+      placeName: '',
+      liked: false
     };
   }
 
@@ -56,6 +70,20 @@ export class PhotoService {
 
     // Display the photo by reading into base64 format
     for (let photo of this.photos) {
+      // Backfill defaults for newly added fields and normalize types
+      if (typeof (photo as any).dateTimeTaken === 'string') {
+        photo.dateTimeTaken = new Date((photo as any).dateTimeTaken);
+      }
+      if (!(photo as any).coordinates) {
+        photo.coordinates = { latitude: 0, longitude: 0 };
+      }
+      if (photo.placeName === undefined || photo.placeName === null) {
+        photo.placeName = '';
+      }
+      if (typeof (photo as any).liked !== 'boolean') {
+        photo.liked = false;
+      }
+
       // Read each saved photo's data from the Filesystem
       const readFile = await Filesystem.readFile({
         path: photo.filepath,
@@ -88,4 +116,11 @@ export class PhotoService {
 export interface UserPhoto {
   filepath: string;
   webviewPath?: string;
+  dateTimeTaken: Date;
+  coordinates: {
+    latitude: number;
+    longitude: number;
+  };
+  placeName: string;
+  liked: boolean;
 }

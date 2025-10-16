@@ -21,7 +21,7 @@ export class Tab2Page implements AfterViewInit {
   async ngAfterViewInit() {
     const position = await this.geolocationService.getCurrentPosition();
     if (position) {
-      await this.mapService.initMap('map', position.latidute, position.longitude);
+      await this.mapService.initMap('map', position.latitude, position.longitude);
       this.mapLoaded = true;
     } else {
       console.log('No position found');

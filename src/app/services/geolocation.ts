@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class GeolocationService {
 
-  async getCurrentPosition(): Promise<{ latidute: number, longitude: number } | null> {
+  async getCurrentPosition(): Promise<{ latitude: number, longitude: number } | null> {
     return new Promise((resolve, reject) => {
       if (!navigator.geolocation) {
         resolve(null);
@@ -15,7 +15,7 @@ export class GeolocationService {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           resolve({
-            latidute: position.coords.latitude,
+            latitude: position.coords.latitude,
             longitude: position.coords.longitude
           });
         },
