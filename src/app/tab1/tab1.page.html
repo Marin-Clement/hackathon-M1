@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Tab 1
+      Galerie
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -47,6 +47,7 @@
             } @else {
               <div class="row"><strong>Coordonnées&nbsp;:</strong>&nbsp;{{ selectedPhoto.coordinates.latitude.toFixed(5) }}, {{ selectedPhoto.coordinates.longitude.toFixed(5) }}</div>
             }
+            <div class="row"><strong>J'aime&nbsp;:</strong>&nbsp;{{ selectedPhoto.liked ? 'Oui' : 'Non' }}</div>
           </div>
         </div>
       </ion-content>

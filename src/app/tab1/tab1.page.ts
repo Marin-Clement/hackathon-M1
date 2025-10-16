@@ -69,4 +69,6 @@ export class Tab1Page implements OnInit {
       this.deleting.delete(index);
     }, 200);
   }
+
+  protected readonly screenLeft = screenLeft;
 }
