@@ -148,6 +148,26 @@ export class PhotoService {
       value: JSON.stringify(this.photos),
     });
   }
+
+  // Bulk delete by filepaths, robust to order and index shifts
+  public async deleteMany(filepaths: string[]) {
+    const set = new Set(filepaths);
+    // Delete files best-effort
+    for (const p of this.photos) {
+      if (set.has(p.filepath)) {
+        try {
+          await Filesystem.deleteFile({ path: p.filepath, directory: Directory.Data });
+        } catch {}
+      }
+    }
+    // Filter photos array
+    this.photos = this.photos.filter(p => !set.has(p.filepath));
+    // Persist
+    await Preferences.set({
+      key: this.PHOTO_STORAGE,
+      value: JSON.stringify(this.photos),
+    });
+  }
 }
 
 export interface UserPhoto {

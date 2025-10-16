@@ -129,6 +129,13 @@
 /* Respect existing deleting animation */
 .photo-container.deleting { transform: scale(0.92); opacity: 0; pointer-events: none; }
 
+/* Selection mode visuals */
+.photo-container.selection-mode .tile-overlay { background: linear-gradient(180deg, rgba(0,0,0,0.1) 45%, rgba(0,0,0,.5) 100%); }
+.photo-container.selected { outline: 2px solid var(--ion-color-primary, #3880ff); outline-offset: -2px; }
+.select-check { left: 8px; top: 8px; }
+.select-check ion-icon { font-size: 22px; }
+.select-check { background: rgba(56,128,255,0.18); border: 1px solid rgba(56,128,255,0.35); }
+.select-check.checked { background: color-mix(in oklab, var(--ion-color-primary, #3880ff) 35%, rgba(255,255,255,0.1)); border-color: color-mix(in oklab, var(--ion-color-primary, #3880ff) 55%, rgba(255,255,255,0.14)); }
 
 /* Modern header styling */
 ion-header { --background: transparent; }

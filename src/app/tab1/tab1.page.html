@@ -1,8 +1,20 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Galerie
-    </ion-title>
+    @if(!selectionMode) {
+      <ion-title>
+        Galerie
+      </ion-title>
+    } @else {
+      <ion-buttons slot="start">
+        <ion-button (click)="cancelSelection()">Annuler</ion-button>
+      </ion-buttons>
+      <ion-title>{{ selected.size }} sélectionnée(s)</ion-title>
+      <ion-buttons slot="end">
+        <ion-button color="danger" (click)="deleteSelected()">
+          <ion-icon name="trash"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    }
   </ion-toolbar>
 </ion-header>
 
@@ -19,7 +31,8 @@
     <ion-row>
       @for(photo of photoService.photos; track $index) {
         <ion-col size="6">
-          <div class="photo-container" [class.deleting]="deleting.has($index)" (click)="openDetail(photo)">
+          <div class="photo-container" [class.deleting]="deleting.has($index)" [class.selected]="selected.has(photo.filepath)" [class.selection-mode]="selectionMode"
+               (pointerdown)="onPressStart($event, photo)" (pointerup)="onPressEnd()" (pointerleave)="onPressEnd()" (click)="openDetail(photo)">
             <div class="img-wrap">
               <ion-img [src]="photo.webviewPath"></ion-img>
               <div class="tile-overlay"></div>
@@ -30,23 +43,31 @@
               </div>
             </div>
 
-            <button class="icon-btn like-icon" [class.liked]="photo.liked" (click)="onLikeClick($event, photo)">
-              <ion-icon [name]="photo.liked ? 'heart' : 'heart-outline'"></ion-icon>
-            </button>
-            <button class="icon-btn delete-icon" (click)="onDeleteClick($event, photo, $index)">
-              <ion-icon name="close-circle"></ion-icon>
-            </button>
+            @if(!selectionMode) {
+              <button class="icon-btn like-icon" [class.liked]="photo.liked" (click)="onLikeClick($event, photo)">
+                <ion-icon [name]="photo.liked ? 'heart' : 'heart-outline'"></ion-icon>
+              </button>
+              <button class="icon-btn delete-icon" (click)="onDeleteClick($event, photo, $index)">
+                <ion-icon name="close-circle"></ion-icon>
+              </button>
+            } @else {
+              <button class="icon-btn select-check" [class.checked]="selected.has(photo.filepath)" (click)="$event.stopPropagation(); toggleSelect(photo)">
+                <ion-icon [name]="selected.has(photo.filepath) ? 'checkmark-circle' : 'ellipse-outline'"></ion-icon>
+              </button>
+            }
           </div>
         </ion-col>
       }
     </ion-row>
   </ion-grid>
 
-  <ion-fab vertical="bottom" horizontal="center" slot="fixed">
-    <ion-fab-button (click)="addPhotoToGallery()">
-      <ion-icon name="camera"></ion-icon>
-    </ion-fab-button>
-  </ion-fab>
+  @if(!selectionMode) {
+    <ion-fab vertical="bottom" horizontal="center" slot="fixed">
+      <ion-fab-button (click)="addPhotoToGallery()">
+        <ion-icon name="camera"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  }
 
   <app-photo-detail-modal [isOpen]="isDetailOpen" [photo]="selectedPhoto" (closed)="closeDetail()"></app-photo-detail-modal>
 </ion-content>
