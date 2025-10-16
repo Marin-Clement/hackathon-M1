@@ -7,7 +7,7 @@ import {environment} from "../../environments/environment";
 })
 export class MapService {
   map: mapboxgl.Map | undefined;
-  style = 'mapbox://styles/mapbox/streets-v12';
+  style = 'mapbox://styles/mapbox/dark-v11';
 
   initMap(container: string, lat: number , lng: number) : Promise<void> {
     return new Promise((resolve, reject) => {

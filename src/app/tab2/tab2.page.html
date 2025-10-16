@@ -6,10 +6,10 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" [scrollY]="mapLoaded">
   @if(!mapLoaded) {
     <div class="loading-container">
-      <ion-spinner></ion-spinner>
+      <ion-spinner name="circular"></ion-spinner>
     </div>
   }
 
