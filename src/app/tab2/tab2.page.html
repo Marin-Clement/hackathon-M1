@@ -15,4 +15,12 @@
 
   <div id="map" style="width: 100%; height: 100%"></div>
   <app-photo-detail-modal [isOpen]="isDetailOpen" [photo]="selectedPhoto" (closed)="closeDetail()"></app-photo-detail-modal>
+
+  <ion-alert
+    [isOpen]="locAlertOpen"
+    header="Autoriser la localisation"
+    message="Pour afficher la carte autour de vous et vos photos géolocalisées, l’app a besoin d’accéder à votre position."
+    [buttons]="locAlertButtons"
+    (didDismiss)="locAlertOpen = false">
+  </ion-alert>
 </ion-content>

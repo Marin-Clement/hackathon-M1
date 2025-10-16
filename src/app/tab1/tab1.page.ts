@@ -8,19 +8,21 @@ import {
   IonFabButton,
   IonIcon,
   IonGrid, IonRow, IonCol, IonImg,
-  IonButtons, IonButton,
+  IonButtons, IonButton, IonAlert,
 } from '@ionic/angular/standalone';
 import {PhotoService} from "../services/photo";
 import {addIcons} from "ionicons";
 import {camera, closeCircle, heart, heartOutline, trash, checkmarkCircle, ellipseOutline} from "ionicons/icons";
 import {PhotoDetailModalComponent} from "../components/photo-detail-modal.component";
 import {DatePipe} from "@angular/common";
+import { App } from '@capacitor/app';
+import { Camera } from '@capacitor/camera';
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonFab, IonFabButton, IonIcon, IonGrid, IonRow, IonCol, IonImg, IonButtons, IonButton, PhotoDetailModalComponent, DatePipe, IonButtons],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonFab, IonFabButton, IonIcon, IonGrid, IonRow, IonCol, IonImg, IonButtons, IonButton, IonAlert, PhotoDetailModalComponent, DatePipe, IonButtons],
 })
 export class Tab1Page implements OnInit {
 
@@ -34,6 +36,13 @@ export class Tab1Page implements OnInit {
   private pressTimer: any = null;
   private pressThreshold = 450; // ms
 
+  // Permission alert state
+  permAlertOpen = false;
+  alertButtons: any[] = [
+    { text: 'Annuler', role: 'cancel' },
+    { text: 'Ouvrir les réglages', handler: () => this.openAppSettings() }
+  ];
+
   async ngOnInit() {
     await this.photoService.loadSaved();
   }
@@ -44,8 +53,10 @@ export class Tab1Page implements OnInit {
     addIcons({camera, closeCircle, heart, heartOutline, trash, checkmarkCircle, ellipseOutline});
   }
 
-  addPhotoToGallery() {
-    this.photoService.addNewToGallery();
+  async addPhotoToGallery() {
+    const ok = await this.ensureCameraPermissions();
+    if (!ok) { this.permAlertOpen = true; return; }
+    await this.photoService.addNewToGallery();
   }
 
   openDetail(photo: import('../services/photo').UserPhoto) {
@@ -134,6 +145,33 @@ export class Tab1Page implements OnInit {
     // We can’t reliably map filepaths to indices after sort, so skip per-item animation for bulk
     await this.photoService.deleteMany(filepaths);
     this.cancelSelection();
+  }
+
+  // Permissions helpers
+  private async ensureCameraPermissions(): Promise<boolean> {
+    try {
+      const status = await Camera.checkPermissions();
+      let cameraOk = status.camera === 'granted';
+      let photosOk = status.photos === 'granted' || (status.photos as any) === 'limited';
+      if (cameraOk && photosOk) return true;
+
+      const req = await Camera.requestPermissions({ permissions: ['camera', 'photos'] as any });
+      cameraOk = req.camera === 'granted';
+      photosOk = req.photos === 'granted' || (req.photos as any) === 'limited';
+      return cameraOk && photosOk;
+    } catch (e) {
+      // If anything goes wrong, fall back to showing the alert
+      return false;
+    }
+  }
+
+  openAppSettings() {
+    try {
+      window.open('app-settings:', '_system');
+    } catch (e) {
+      console.error('Could not open app settings:', e);
+    }
+    this.permAlertOpen = false;
   }
 
   protected readonly screenLeft = screenLeft;

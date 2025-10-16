@@ -1,5 +1,5 @@
 import {Component, inject, AfterViewInit} from '@angular/core';
-import {IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonModal, IonButtons, IonButton, IonImg} from '@ionic/angular/standalone';
+import {IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonModal, IonButtons, IonButton, IonImg, IonAlert} from '@ionic/angular/standalone';
 import {GeolocationService} from "../services/geolocation";
 import {MapService} from "../services/map";
 import {PhotoService, UserPhoto} from "../services/photo";
@@ -10,7 +10,7 @@ import {PhotoDetailModalComponent} from "../components/photo-detail-modal.compon
   selector: 'app-tab2',
   templateUrl: 'tab2.page.html',
   styleUrls: ['tab2.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, PhotoDetailModalComponent, PhotoDetailModalComponent]
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, PhotoDetailModalComponent, PhotoDetailModalComponent, IonAlert]
 })
 export class Tab2Page implements AfterViewInit {
 
@@ -21,6 +21,13 @@ export class Tab2Page implements AfterViewInit {
   protected mapLoaded = false;
   protected isDetailOpen = false;
   protected selectedPhoto: UserPhoto | null = null;
+
+  // Permission alert state for location
+  protected locAlertOpen = false;
+  protected locAlertButtons: any[] = [
+    { text: 'Annuler', role: 'cancel' },
+    { text: 'Ouvrir les réglages', handler: () => this.openAppSettings() }
+  ];
 
   constructor() {}
 
@@ -40,6 +47,8 @@ export class Tab2Page implements AfterViewInit {
       });
       this.mapLoaded = true;
     } else {
+      // Show a permission/info alert to help user enable location
+      this.locAlertOpen = true;
       console.log('No position found');
     }
   }
@@ -52,5 +61,14 @@ export class Tab2Page implements AfterViewInit {
   closeDetail() {
     this.isDetailOpen = false;
     this.selectedPhoto = null;
+  }
+
+  openAppSettings() {
+    try {
+      window.open('app-settings:', '_system');
+    } catch (e) {
+      console.error('Could not open app settings:', e);
+    }
+    this.locAlertOpen = false;
   }
 }

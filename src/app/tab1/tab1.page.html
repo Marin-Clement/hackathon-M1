@@ -70,4 +70,12 @@
   }
 
   <app-photo-detail-modal [isOpen]="isDetailOpen" [photo]="selectedPhoto" (closed)="closeDetail()"></app-photo-detail-modal>
+
+  <ion-alert
+    [isOpen]="permAlertOpen"
+    header="Autoriser l’accès"
+    message="Pour prendre une photo, l’app a besoin d’accéder à votre appareil photo et à vos photos."
+    [buttons]="alertButtons"
+    (didDismiss)="permAlertOpen = false">
+  </ion-alert>
 </ion-content>
