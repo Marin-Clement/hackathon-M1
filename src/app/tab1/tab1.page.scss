@@ -88,7 +88,6 @@
   background: color-mix(in oklab, var(--ion-background-color, #111) 60%, #000);
   transition: transform 160ms ease, opacity 200ms ease, box-shadow 200ms ease;
 }
-.photo-container:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
 
 .img-wrap { position: relative; aspect-ratio: 1/1; background: #000; }
 .img-wrap ion-img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -131,7 +130,7 @@
 
 /* Selection mode visuals */
 .photo-container.selection-mode .tile-overlay { background: linear-gradient(180deg, rgba(0,0,0,0.1) 45%, rgba(0,0,0,.5) 100%); }
-.photo-container.selected { outline: 2px solid var(--ion-color-primary, #3880ff); outline-offset: -2px; }
+.photo-container.selected { outline: 2px solid var(--ion-color-primary, #3880ff); outline-offset: -2px; transform: translateY(-5px); box-shadow: 0 10px 26px rgba(0,0,0,0.22); }
 .select-check { left: 8px; top: 8px; }
 .select-check ion-icon { font-size: 22px; }
 .select-check { background: rgba(56,128,255,0.18); border: 1px solid rgba(56,128,255,0.35); }
