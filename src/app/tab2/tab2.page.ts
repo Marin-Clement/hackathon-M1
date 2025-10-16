@@ -4,12 +4,13 @@ import {GeolocationService} from "../services/geolocation";
 import {MapService} from "../services/map";
 import {PhotoService, UserPhoto} from "../services/photo";
 import {DatePipe} from '@angular/common';
+import {PhotoDetailModalComponent} from "../components/photo-detail-modal.component";
 
 @Component({
   selector: 'app-tab2',
   templateUrl: 'tab2.page.html',
   styleUrls: ['tab2.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonModal, IonButtons, IonButton, IonImg, DatePipe]
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonModal, IonButtons, IonButton, IonImg, DatePipe, PhotoDetailModalComponent]
 })
 export class Tab2Page implements AfterViewInit {
 
