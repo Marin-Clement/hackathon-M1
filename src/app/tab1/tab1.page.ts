@@ -11,7 +11,7 @@ import {
 } from '@ionic/angular/standalone';
 import {PhotoService} from "../services/photo";
 import {addIcons} from "ionicons";
-import {camera} from "ionicons/icons";
+import {camera, closeCircle} from "ionicons/icons";
 
 @Component({
   selector: 'app-tab1',
@@ -21,6 +21,8 @@ import {camera} from "ionicons/icons";
 })
 export class Tab1Page implements OnInit {
 
+  deleting = new Set<number>();
+
   async ngOnInit() {
     await this.photoService.loadSaved();
   }
@@ -28,10 +30,20 @@ export class Tab1Page implements OnInit {
   public photoService = inject(PhotoService);
 
   constructor() {
-    addIcons({camera});
+    addIcons({camera, closeCircle});
   }
 
   addPhotoToGallery() {
     this.photoService.addNewToGallery();
+  }
+
+  deletePhoto(photo: any, index: number) {
+    // Trigger scale-down animation by marking this index as deleting
+    this.deleting.add(index);
+    // Wait for the CSS animation to finish before actually deleting
+    setTimeout(() => {
+      this.photoService.deletePicture(photo, index);
+      this.deleting.delete(index);
+    }, 200);
   }
 }

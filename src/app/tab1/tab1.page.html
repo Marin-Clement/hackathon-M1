@@ -11,7 +11,10 @@
     <ion-row>
       @for(photo of photoService.photos; track $index) {
         <ion-col size="6">
-          <ion-img [src]="photo.webviewPath"></ion-img>
+          <div class="photo-container" [class.deleting]="deleting.has($index)">
+            <ion-img [src]="photo.webviewPath"></ion-img>
+            <ion-icon class="delete-icon" name="close-circle" (click)="deletePhoto(photo, $index)"></ion-icon>
+          </div>
         </ion-col>
       }
     </ion-row>

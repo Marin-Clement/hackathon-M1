@@ -111,6 +111,26 @@ export class PhotoService {
     };
     reader.readAsDataURL(blob);
   });
+
+  public async deletePicture(photo: UserPhoto, position: number) {
+    try {
+      await Filesystem.deleteFile({
+        path: photo.filepath,
+        directory: Directory.Data,
+      });
+    } catch (e) {
+      // ignore error if file does not exist
+    }
+
+    // Remove from the photos array
+    this.photos.splice(position, 1);
+
+    // Persist the updated photo array
+    await Preferences.set({
+      key: this.PHOTO_STORAGE,
+      value: JSON.stringify(this.photos),
+    });
+  }
 }
 
 export interface UserPhoto {

@@ -1,0 +1,30 @@
+.photo-container {
+  position: relative;
+  transition: transform 200ms ease, opacity 200ms ease;
+  transform-origin: center center;
+}
+
+.photo-container.deleting {
+  transform: scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.photo-container ion-img {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.delete-icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.95);
+  filter: drop-shadow(0 0 4px rgba(0,0,0,0.6));
+  z-index: 2;
+}
+
+.delete-icon:active {
+  transform: scale(0.9);
+}
